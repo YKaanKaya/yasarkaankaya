@@ -1,11 +1,8 @@
 "use client"
 
-import React from 'react'
-import { Card, CardContent } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-
-import Link from 'next/link'
-import { Eye, Download } from 'lucide-react'
+import React from "react"
+import Link from "next/link"
+import { ArrowRight, BookOpen, Sparkles } from "lucide-react"
 
 interface NotebookSectionProps {
   title: string
@@ -13,7 +10,6 @@ interface NotebookSectionProps {
   objectives: string[]
   viewLink?: string
   insightsLink?: string
-  downloadLink?: string
 }
 
 export function NotebookSection({
@@ -22,53 +18,44 @@ export function NotebookSection({
   objectives,
   viewLink,
   insightsLink,
-  downloadLink,
 }: NotebookSectionProps) {
   return (
-    <Card className="border-border shadow-md card-hover mb-8">
-      <CardContent className="p-6">
-        <h2 className="text-2xl font-bold mb-4">{title}</h2>
-        <p className="text-muted-foreground mb-4">{description}</p>
-
-        {objectives?.length > 0 && (
-          <div className="mb-4">
-            <h3 className="font-semibold mb-2">Learning Objectives</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              {objectives.map((obj, idx) => (
-                <li key={idx}>{obj}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {viewLink && (
-          <Button asChild className="mr-3">
-            <Link href={viewLink} className="flex items-center">
-              <Eye className="w-4 h-4 mr-2" /> View Notebook
+    <article className="p-6 border-2 border-[#132a35] bg-[#fff4d8]">
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-4 border-b border-[#132a35]/25">
+        <div>
+          <h3 className="text-2xl font-semibold text-[#132a35]">{title}</h3>
+          <p className="text-[#45585c] mt-2 max-w-3xl text-sm md:text-base leading-relaxed">{description}</p>
+        </div>
+        <div className="flex flex-wrap gap-2 flex-shrink-0">
+          {viewLink && (
+            <Link href={viewLink} className="editorial-primary-btn">
+              <BookOpen className="w-4 h-4" aria-hidden="true" /> Open Notebook{" "}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-          </Button>
-        )}
-
-        {insightsLink && (
-          <Button asChild variant="secondary" className="mr-3">
-            <Link href={insightsLink} className="flex items-center">
-              <Eye className="w-4 h-4 mr-2" /> Findings & Insights
+          )}
+          {insightsLink && (
+            <Link href={insightsLink} className="editorial-secondary-btn">
+              <Sparkles className="w-4 h-4" aria-hidden="true" /> Insights
             </Link>
-          </Button>
-        )}
+          )}
+        </div>
+      </div>
 
-        {downloadLink && (
-          <Button asChild>
-            <a
-              href={downloadLink}
-              download
-              className="flex items-center"
-            >
-              <Download className="w-4 h-4 mr-2" /> Download Notebook
-            </a>
-          </Button>
-        )}
-      </CardContent>
-    </Card>
+      {objectives?.length > 0 && (
+        <div className="mt-4">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#a84528] mb-2">
+            Key Objectives
+          </p>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-[#132a35]">
+            {objectives.map((obj, idx) => (
+              <li key={idx} className="flex items-start gap-2">
+                <span className="text-[#a84528] font-bold">▪</span>
+                <span>{obj}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </article>
   )
 }

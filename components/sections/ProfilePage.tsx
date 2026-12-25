@@ -148,9 +148,7 @@ const projectMeta: Record<string, ProjectMeta> = {
     category: "Applied AI",
     summary: "A local-first retrieval system for grounded Q&A over technical documents, combining multi-format chunking, Sentence Transformers, FAISS vector search, and private LLM inference.",
     primaryHref: "/showcase/LectureNotesRAG",
-    primaryLabel: "Read case study",
-    secondaryHref: "https://github.com/YKaanKaya/LectureNotes-RAG-System",
-    secondaryLabel: "View source",
+    primaryLabel: "Read architecture case study",
     kind: "original",
     visual: "rag",
     tone: "teal",
@@ -618,8 +616,9 @@ export function ProfilePage() {
                     <summary>See all {certificates.length} credentials <ChevronDown aria-hidden="true" /></summary>
                     <div className="retro-credential-ledger">
                       {certificates.map((certificate) => {
-                        const content = <><span>{certificate.year}</span><div><strong>{certificate.name}</strong><small>{certificate.issuer}</small></div>{certificate.link !== "#" && <ArrowUpRight aria-hidden="true" />}</>
-                        return certificate.link === "#"
+                        const hasLink = Boolean(certificate.link && certificate.link !== "#")
+                        const content = <><span>{certificate.year}</span><div><strong>{certificate.name}</strong><small>{certificate.issuer}</small></div>{hasLink && <ArrowUpRight aria-hidden="true" />}</>
+                        return !hasLink
                           ? <div key={certificate.name}>{content}</div>
                           : <a key={certificate.name} href={certificate.link} target="_blank" rel="noreferrer">{content}</a>
                       })}

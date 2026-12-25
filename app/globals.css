@@ -2574,3 +2574,318 @@ a.retro-credential-card:hover { transform: translateY(-4px); background: var(--r
     display: none !important;
   }
 }
+
+
+/* Unified Warm Editorial Case-File System across all 7 Showcases */
+.showcase-status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(243, 231, 197, 0.45);
+  color: var(--showcase-cream);
+  font: 720 0.58rem/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.showcase-pager {
+  border-bottom: 2px solid var(--showcase-cream);
+  background: #183644;
+  color: var(--showcase-cream);
+}
+
+.showcase-pager-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.showcase-pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: clamp(1.5rem, 3vw, 2.3rem) clamp(1rem, 2.5vw, 2rem);
+  color: var(--showcase-cream);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.showcase-pager-card:first-child {
+  padding-left: 0;
+  border-right: 1px solid rgba(243, 231, 197, 0.25);
+}
+
+.showcase-pager-card.is-next {
+  padding-right: 0;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.showcase-pager-card > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #d7a92e;
+  font: 750 0.58rem/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.showcase-pager-card > strong {
+  font: 590 clamp(1.25rem, 2.1vw, 1.75rem)/1.12 "Fraunces Variable", Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+.showcase-pager-card > small {
+  color: #c9c2ae;
+  font: 620 0.62rem/1.4 var(--font-geist-mono), monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.showcase-pager-card:hover strong {
+  color: #fff4d8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.editorial-case-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6.5rem);
+}
+
+.editorial-case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.82fr);
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  margin-bottom: clamp(2.4rem, 4.5vw, 3.6rem);
+  padding-bottom: clamp(2.2rem, 4vw, 3.2rem);
+  border-bottom: 2px solid var(--showcase-navy);
+}
+
+.editorial-case-eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1.5px solid var(--showcase-navy);
+  background: var(--showcase-accent);
+  color: var(--showcase-accent-ink);
+  font: 760 0.6rem/1.3 var(--font-geist-mono), monospace;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.editorial-case-heading {
+  margin: 1rem 0 0;
+  color: var(--showcase-navy);
+  font: 580 clamp(2.5rem, 4.8vw, 4.3rem)/0.98 "Fraunces Variable", Georgia, serif !important;
+  letter-spacing: -0.045em !important;
+}
+
+.editorial-case-heading em {
+  color: #a84528;
+  font-weight: 390;
+}
+
+.editorial-case-lede {
+  max-width: 680px;
+  margin: 1.25rem 0 0;
+  color: #45585c;
+  font-size: 1.02rem;
+  line-height: 1.68;
+}
+
+.editorial-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.editorial-primary-btn,
+.editorial-secondary-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--showcase-navy);
+  font: 750 0.64rem/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.editorial-primary-btn {
+  background: var(--showcase-navy);
+  color: var(--showcase-paper) !important;
+}
+
+.editorial-primary-btn:hover {
+  background: #236b66;
+  color: #fff4d8 !important;
+}
+
+.editorial-secondary-btn {
+  background: var(--showcase-paper);
+  color: var(--showcase-navy) !important;
+}
+
+.editorial-secondary-btn:hover {
+  background: var(--showcase-accent);
+  color: var(--showcase-accent-ink) !important;
+}
+
+.editorial-case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.45rem;
+}
+
+.editorial-case-tags > span {
+  padding: 0.32rem 0.55rem;
+  border: 1px solid rgba(19, 42, 53, 0.45);
+  background: var(--showcase-paper);
+  color: var(--showcase-navy);
+  font: 680 0.57rem/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.editorial-case-aside {
+  min-width: 0;
+  padding: 1.35rem 1.45rem;
+  border: 2px solid var(--showcase-navy);
+  background: var(--showcase-paper);
+  box-shadow: 7px 7px 0 var(--showcase-accent);
+}
+
+.editorial-aside-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--showcase-navy);
+  color: #a84528;
+  font: 760 0.6rem/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.editorial-spec-list {
+  margin: 0;
+  padding: 0;
+}
+
+.editorial-spec-list > div {
+  padding-block: 0.72rem;
+  border-bottom: 1px solid rgba(19, 42, 53, 0.2);
+}
+
+.editorial-spec-list > div:last-child {
+  padding-bottom: 0.15rem;
+  border-bottom: 0;
+}
+
+.editorial-spec-list dt {
+  color: #566467;
+  font: 730 0.55rem/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.editorial-spec-list dd {
+  margin: 0.28rem 0 0;
+  color: var(--showcase-navy);
+  font: 600 0.92rem/1.35 "Fraunces Variable", Georgia, serif;
+}
+
+.editorial-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 2.4rem;
+  border: 2px solid var(--showcase-navy);
+  background: var(--showcase-paper);
+}
+
+.editorial-kpi-strip > div {
+  padding: 1.15rem 1.25rem;
+  border-right: 1px solid rgba(19, 42, 53, 0.3);
+}
+
+.editorial-kpi-strip > div:last-child {
+  border-right: 0;
+}
+
+.editorial-kpi-strip strong {
+  display: block;
+  color: #a84528;
+  font: 620 clamp(1.6rem, 2.5vw, 2.25rem)/1 "Fraunces Variable", Georgia, serif;
+}
+
+.editorial-kpi-strip span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--showcase-navy);
+  font: 730 0.58rem/1.3 var(--font-geist-mono), monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.editorial-kpi-strip small {
+  display: block;
+  margin-top: 0.3rem;
+  color: #566467;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .editorial-case-hero {
+    grid-template-columns: 1fr;
+  }
+  .editorial-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editorial-kpi-strip > div:nth-child(2) {
+    border-right: 0;
+  }
+  .editorial-kpi-strip > div:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(19, 42, 53, 0.3);
+  }
+}
+
+@media (max-width: 640px) {
+  .showcase-pager-grid {
+    grid-template-columns: 1fr;
+  }
+  .showcase-pager-card:first-child {
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(243, 231, 197, 0.25);
+  }
+  .showcase-pager-card.is-next {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .showcase-status-pill {
+    display: none;
+  }
+  .editorial-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .editorial-kpi-strip > div {
+    border-right: 0;
+    border-bottom: 1px solid rgba(19, 42, 53, 0.3);
+  }
+  .editorial-kpi-strip > div:last-child {
+    border-bottom: 0;
+  }
+}

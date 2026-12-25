@@ -2,9 +2,8 @@
 
 import React, { useState } from "react"
 import Image from "next/image"
-import { ChevronDown, Copy, Check, Coffee } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Badge } from "@/components/ui/badge"
+import { ArrowUpRight, Check, ChevronDown, Copy, Database, Github } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 
 import { PipelineTabs } from "./PipelineTabs"
 import { TechStack } from "./TechStack"
@@ -14,7 +13,7 @@ import { OrchestratorComponent } from "./OrchestratorComponent"
 import { DocumentationSection } from "./DocumentationSection"
 
 export function ShowcaseApp() {
-  const [activeSection, setActiveSection] = useState<string | null>(null)
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const [copied, setCopied] = useState(false)
 
   const copyRepoLink = () => {
@@ -23,130 +22,144 @@ export function ShowcaseApp() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const handleSectionToggle = (section: string) => {
-    setActiveSection(activeSection === section ? null : section)
+  const toggleSection = (id: string) => {
+    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }))
   }
 
-  const Section = ({ title, id, children }: { title: string, id: string, children: React.ReactNode }) => (
-    <motion.div 
-      className="mt-10 first:mt-6"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
-      <div 
-        className="flex items-center justify-between p-4 bg-muted/50 rounded-t-lg cursor-pointer"
-        onClick={() => handleSectionToggle(id)}
-      >
-        <h2 className="text-xl font-semibold flex items-center gap-2">
-          {title}
-          {id === "tech-stack" && (
-            <Badge variant="outline" className="ml-2 text-xs py-0">
-              Technologies
-            </Badge>
-          )}
-        </h2>
-        <ChevronDown 
-          className={`h-5 w-5 transition-transform duration-200 ${activeSection === id ? 'rotate-180' : ''}`} 
-        />
-      </div>
-      <AnimatePresence>
-        {(activeSection === id || activeSection === null) && (
-          <motion.div 
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="border border-t-0 border-border rounded-b-lg overflow-hidden"
-          >
-            <div className="p-6">
-              {children}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  )
-
-  return (
-    <div className="container px-4 py-6 mx-auto max-w-7xl">
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex justify-end items-center"
-      >
-        <button 
-          onClick={copyRepoLink}
-          className="flex items-center text-sm hover:bg-muted p-2 rounded-md transition-colors"
+  const Section = ({
+    number,
+    title,
+    subtitle,
+    id,
+    children,
+  }: {
+    number: string
+    title: string
+    subtitle: string
+    id: string
+    children: React.ReactNode
+  }) => {
+    const isClosed = Boolean(collapsed[id])
+    return (
+      <section className="mb-8 border-2 border-[#132a35] bg-[#fff4d8]">
+        <button
+          type="button"
+          onClick={() => toggleSection(id)}
+          aria-expanded={!isClosed}
+          className="w-full flex items-center justify-between gap-4 p-5 text-left border-b-2 border-[#132a35] bg-[#f8ebd0] hover:bg-[#f3e1bc] transition-colors cursor-pointer"
         >
-          {copied ? <Check className="h-4 w-4 mr-1" /> : <Copy className="h-4 w-4 mr-1" />}
-          {copied ? "Copied!" : "Copy Repo Link"}
-        </button>
-      </motion.div>
-
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-      >
-        <div className="mt-8 relative overflow-hidden rounded-xl border shadow-sm">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-50" />
-          <div className="relative p-6 md:p-10 flex flex-col md:flex-row gap-6">
-            <div className="flex-1">
-              <Badge className="mb-2" variant="outline">Data Engineering Project</Badge>
-              <h1 className="text-3xl font-bold mb-3">DeFtunes Data Pipeline</h1>
-              <p className="text-muted-foreground mb-6">
-                A comprehensive data pipeline for a fictional music streaming service, built with AWS services, Apache Airflow, and modern data engineering practices.
-              </p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                <Badge variant="secondary">AWS</Badge>
-                <Badge variant="secondary">Terraform</Badge>
-                <Badge variant="secondary">Airflow</Badge>
-                <Badge variant="secondary">Python</Badge>
-                <Badge variant="secondary">Data Lakehouse</Badge>
-                <Badge variant="secondary">ETL</Badge>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Coffee className="h-4 w-4" />
-                <span>Built by Kaan Kaya</span>
-              </div>
-            </div>
-            <div className="flex-shrink-0 flex items-center justify-center">
-              <div className="relative h-[180px] w-[300px] rounded-lg overflow-hidden border">
-                <Image
-                  src="/images/Capstone-diagram2.png"
-                  alt="DeFtunes Architecture"
-                  fill
-                  className="object-cover"
-                />
-              </div>
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-xs font-bold tracking-widest text-[#a84528]">{number}</span>
+            <div>
+              <h2 className="text-xl md:text-2xl font-semibold text-[#132a35]">{title}</h2>
+              <p className="text-xs font-mono uppercase tracking-wider text-[#566467] mt-1">{subtitle}</p>
             </div>
           </div>
-        </div>
-      </motion.div>
+          <ChevronDown
+            className={`h-5 w-5 text-[#132a35] flex-shrink-0 transition-transform duration-200 ${
+              isClosed ? "-rotate-90" : ""
+            }`}
+          />
+        </button>
+        <AnimatePresence initial={false}>
+          {!isClosed && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              className="overflow-hidden"
+            >
+              <div className="p-6">{children}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
+    )
+  }
 
-      <Section title="Technology Stack" id="tech-stack">
+  return (
+    <div className="editorial-case-shell">
+      <header className="editorial-case-hero">
+        <div>
+          <p className="editorial-case-eyebrow">ORIGINAL BUILD · AWS LAKEHOUSE ARCHITECTURE</p>
+          <h1 className="editorial-case-heading">
+            DeFtunes <em>Data Pipeline.</em>
+          </h1>
+          <p className="editorial-case-lede">
+            An end-to-end medallion lakehouse platform built on AWS—combining incremental API and operational RDS ingestion, AWS Glue/PySpark transformations, Apache Airflow DAG orchestration, dbt dimensional modelling, automated data-quality checks, and Terraform infrastructure-as-code.
+          </p>
+          <div className="editorial-case-actions">
+            <a
+              href="https://github.com/YKaanKaya/deftunes-data-pipeline"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-primary-btn"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" /> View Repository{" "}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <button type="button" onClick={copyRepoLink} className="editorial-secondary-btn">
+              {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+              {copied ? "Repository URL copied" : "Copy repo URL"}
+            </button>
+          </div>
+          <div className="editorial-case-tags">
+            <span>AWS Glue &amp; PySpark</span>
+            <span>Apache Iceberg &amp; S3</span>
+            <span>Redshift</span>
+            <span>Apache Airflow</span>
+            <span>dbt</span>
+            <span>Terraform</span>
+          </div>
+        </div>
+
+        <aside className="editorial-case-aside" aria-label="Architecture diagram">
+          <p className="editorial-aside-title">
+            <Database className="h-4 w-4" aria-hidden="true" /> MEDALLION TOPOLOGY
+          </p>
+          <div className="relative mt-3 h-[185px] w-full overflow-hidden border border-[#132a35] bg-white">
+            <Image
+              src="/images/Capstone-diagram2.png"
+              alt="DeFtunes AWS Lakehouse Medallion Architecture"
+              fill
+              className="object-contain p-2"
+            />
+          </div>
+          <dl className="editorial-spec-list mt-2">
+            <div>
+              <dt>Storage &amp; warehouse</dt>
+              <dd>S3 + Iceberg → Redshift Spectrum</dd>
+            </div>
+            <div>
+              <dt>Orchestration &amp; IaC</dt>
+              <dd>Airflow DAGs + Terraform modules</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+
+      <Section number="01" title="Technology Stack" subtitle="Cloud compute, storage, modelling & orchestration" id="tech-stack">
         <TechStack />
       </Section>
 
-      <Section title="Pipeline Architecture" id="pipeline">
+      <Section number="02" title="Medallion Pipeline Architecture" subtitle="Landing, silver quality gates & gold star schema" id="pipeline">
         <PipelineTabs />
       </Section>
 
-      <Section title="ETL Code Examples" id="etl-code">
+      <Section number="03" title="PySpark & dbt ETL Implementations" subtitle="Incremental extraction, Glue transforms & dimensional SQL" id="etl-code">
         <ETLExamples />
       </Section>
 
-      <Section title="Infrastructure Code" id="infrastructure">
+      <Section number="04" title="Terraform Infrastructure as Code" subtitle="Declarative IAM, S3, Glue & Redshift provisioning" id="infrastructure">
         <InfrastructureCode />
       </Section>
 
-      <Section title="Orchestration" id="orchestration">
+      <Section number="05" title="Airflow DAG Orchestration" subtitle="Task dependencies, quality assertions & scheduling" id="orchestration">
         <OrchestratorComponent />
       </Section>
 
-      <Section title="Documentation" id="documentation">
+      <Section number="06" title="System Documentation & Runbooks" subtitle="Operational guides, testing & design notes" id="documentation">
         <DocumentationSection />
       </Section>
     </div>

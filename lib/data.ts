@@ -154,7 +154,6 @@ export const projects = [
     title: 'LectureNotes RAG System',
     description: 'GPU-accelerated Retrieval-Augmented Generation system for grounded Q&A over technical notes. Combines multi-format ingestion, semantic chunking, FAISS vector search, and private LLM inference via LM Studio.',
     link: '/showcase/LectureNotesRAG',
-    demoLink: 'https://github.com/YKaanKaya/LectureNotes-RAG-System',
     tags: ['RAG', 'FAISS', 'Sentence Transformers', 'Local LLM', 'Python'],
     featured: true
   },
@@ -260,7 +259,7 @@ export const certificates = [
   { name: 'Advanced Data Analytics Professional Certificate', issuer: 'Google', link: 'https://www.coursera.org/account/accomplishments/professional-cert/AALR5T4XSEY6', year: '2023' },
   { name: 'AZ-900: Microsoft Azure Fundamentals', issuer: 'Microsoft', link: 'https://learn.microsoft.com/api/achievements/share/en-us/YasarKAYA-5240/JY5EYETG?sharingId=7FE4C6AF70E73B72', year: '2023' },
   { name: 'Professional Scrum Master (PSM I)', issuer: 'Scrum.org', link: 'https://www.scrum.org/certificates/1021848', year: '2022' },
-  { name: 'Certified Scrum Product Owner', issuer: 'Scrum Alliance', link: '#', year: '2022' },
+  { name: 'Certified Scrum Product Owner', issuer: 'Scrum Alliance', link: '', year: '2022' },
 ]
 
 export const education = [

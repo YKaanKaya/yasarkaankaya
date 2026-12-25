@@ -1,384 +1,295 @@
-import type { Metadata } from 'next'
-import { 
-  ArrowRight, 
-  Book, 
-  Brain, 
-  Code, 
-  ExternalLink,
-  GraduationCap, 
-  Layers, 
-  Rocket, 
-  Trophy 
-} from 'lucide-react'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import type { Metadata } from "next"
+import { ArrowDown, ArrowUpRight, Award, BookOpen, Brain, Code, GraduationCap, Layers } from "lucide-react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-import { NotebookSection } from './components/NotebookSection'
-import AnalyticsScript from './components/AnalyticsScript'
+import { NotebookSection } from "./components/NotebookSection"
+import AnalyticsScript from "./components/AnalyticsScript"
+
+const certificateUrl = "https://learn.nvidia.com/certificates?id=kpMpsOlPTBKph9g3PLBXpw"
 
 export const metadata: Metadata = {
-  title: 'NVIDIA Multimodal AI Agents Showcase | Kaan Kaya',
-  description: 'Showcase of NVIDIA\'s "Building AI Agents with Multimodal Models" course featuring hands-on projects, key learnings, and certification details.',
+  title: "NVIDIA Multimodal AI Agents Showcase | Kaan Kaya",
+  description:
+    'Technical showcase of eight interactive Jupyter notebooks from NVIDIA DLI\'s "Building AI Agents with Multimodal Models" covering vision-language fusion, contrastive pretraining, OCR pipelines, vector search, and GraphRAG.',
   keywords: [
-    'NVIDIA',
-    'Multimodal AI',
-    'AI Agents',
-    'Deep Learning',
-    'Contrastive Learning',
-    'Vector Search Systems',
-    'Graph RAG',
-    'OCR Pipelines',
-    'Multimodal Fusion'
+    "NVIDIA DLI",
+    "Multimodal AI",
+    "AI Agents",
+    "Contrastive Learning",
+    "Vector Search Systems",
+    "GraphRAG",
+    "OCR Pipelines",
+    "Multimodal Fusion",
   ],
   openGraph: {
-    title: 'NVIDIA Multimodal AI Agents Showcase | Kaan Kaya',
-    description: 'Comprehensive showcase of NVIDIA\'s "Building AI Agents with Multimodal Models" course featuring projects, technologies, and certification.',
-    type: 'website',
-    url: 'https://yasarkaankaya.com/showcase/NvidiaMultimodalAI',
-    images: [
-      {
-        url: '/notebooks/nvidia-multimodal/images/nvidia-tensorrt-llm-enhancements-deliver-massive-large-language-model-speedups-on-nvidia-h200.png',
-        width: 1200,
-        height: 630,
-        alt: 'NVIDIA Multimodal AI Agents Course'
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NVIDIA Multimodal AI Agents Showcase',
-    description: 'Explore my journey through NVIDIA\'s "Building AI Agents with Multimodal Models" course featuring projects and certification.',
-    images: ['/notebooks/nvidia-multimodal/images/nvidia-tensorrt-llm-enhancements-deliver-massive-large-language-model-speedups-on-nvidia-h200.png']
+    title: "NVIDIA Multimodal AI Agents Showcase | Kaan Kaya",
+    description:
+      "Eight interactive notebooks spanning early/late/intermediate multimodal fusion, contrastive alignment, OCR extraction, vector search, and Neo4j GraphRAG.",
+    type: "website",
+    url: "https://yasarkaankaya.com/showcase/NvidiaMultimodalAI/",
   },
   alternates: {
-    canonical: 'https://yasarkaankaya.com/showcase/NvidiaMultimodalAI'
-  }
+    canonical: "https://yasarkaankaya.com/showcase/NvidiaMultimodalAI/",
+  },
 }
 
 export default function NvidiaMultimodalAIShowcase() {
   return (
-    <div className="container mx-auto px-4 py-8 space-y-12">
+    <div className="editorial-case-shell">
       <AnalyticsScript type="showcase" />
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-black to-green-950 text-white rounded-xl overflow-hidden mb-8 pb-16">
-        <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-        
-        <div className="relative z-10 p-8 pt-6 pb-12 space-y-6 text-center">
-          <div className="inline-block bg-[#76b900] text-black font-medium px-3 py-1 rounded-full text-sm">
-            NVIDIA DLI Course
-          </div>
-          
-          <h1 className="text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-300 px-4 mb-4 leading-relaxed">
-            Building AI Agents with Multimodal Models
+
+      <header className="editorial-case-hero">
+        <div>
+          <p className="editorial-case-eyebrow">COURSE WORK · CLEARLY CREDITED · NVIDIA DLI</p>
+          <h1 className="editorial-case-heading">
+            Building AI Agents with <em>Multimodal Models.</em>
           </h1>
-          
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            A comprehensive showcase of advanced multimodal techniques for<br />
-            combining vision, language, and structured data
+          <p className="editorial-case-lede">
+            Eight documented Jupyter notebooks exploring how multimodal agents fuse RGB, LiDAR, document layout, and text representations—progressing from early, late, and intermediate sensor fusion to contrastive embedding alignment, OCR pipelines, dense vector search, and Neo4j GraphRAG.
           </p>
-          
-          <div className="flex justify-center gap-4 pt-4 pb-2">
-            <Button asChild className="bg-[#76b900] hover:bg-[#86c900] text-black font-medium px-6">
-              <a href="https://learn.nvidia.com/certificates?id=kpMpsOlPTBKph9g3PLBXpw#" target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" /> View Certification
-              </a>
-            </Button>
-            
-            <Button asChild variant="outline" className="border-[#76b900] bg-transparent text-white hover:bg-white/80">
-              <a href="#course-overview">
-                Course Overview <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
+          <div className="editorial-case-actions">
+            <a href="#notebooks" className="editorial-primary-btn">
+              Browse 8 Interactive Notebooks <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href={certificateUrl} target="_blank" rel="noopener noreferrer" className="editorial-secondary-btn">
+              <Award className="h-4 w-4" aria-hidden="true" /> Verified NVIDIA Credential{" "}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="editorial-case-tags">
+            <span>PyTorch</span>
+            <span>Multimodal Fusion</span>
+            <span>Contrastive Alignment</span>
+            <span>OCR Pipelines</span>
+            <span>Vector Search</span>
+            <span>Neo4j GraphRAG</span>
           </div>
         </div>
-        <div className="absolute inset-0 z-0 flex items-center justify-center">
-          {/* Background pattern with CSS grid */}
-          <div className="absolute inset-0 opacity-10" style={{ 
-            background: 'linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px)',
-            backgroundSize: '20px 20px'
-          }}></div>
-          
-          {/* NVIDIA Logo watermark */}
-          <div className="absolute -right-20 top-1/2 transform -translate-y-1/2">
-            <svg className="w-64 h-64 text-[#76b900] opacity-10" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8.95 8.6h6.08v6.07h-6.08V8.6z"/>
-              <path d="M0 0v24h24V0H0zm22.89 22.89H1.11V1.11h21.78v21.78z"/>
-            </svg>
+
+        <aside className="editorial-case-aside" aria-label="Curriculum specifications">
+          <p className="editorial-aside-title">
+            <GraduationCap className="h-4 w-4" aria-hidden="true" /> CURRICULUM LEDGER
+          </p>
+          <dl className="editorial-spec-list">
+            <div>
+              <dt>Interactive labs</dt>
+              <dd>8 executable notebook walkthroughs</dd>
+            </div>
+            <div>
+              <dt>Modalities</dt>
+              <dd>RGB vision, 3D LiDAR, PDF/OCR &amp; text</dd>
+            </div>
+            <div>
+              <dt>Agent retrieval</dt>
+              <dd>ANN vector indexes + Neo4j GraphRAG</dd>
+            </div>
+            <div>
+              <dt>Issuer &amp; credential</dt>
+              <dd>NVIDIA Deep Learning Institute (2025)</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+
+      <div className="editorial-kpi-strip" aria-label="Four curriculum pillars">
+        <div>
+          <strong>01 · Fusion</strong>
+          <span>Sensor &amp; representation architectures</span>
+          <small>Early, late, and intermediate cross-modal fusion over RGB and LiDAR streams.</small>
+        </div>
+        <div>
+          <strong>02 · Alignment</strong>
+          <span>Contrastive embedding spaces</span>
+          <small>CLIP-style contrastive pretraining and projection layers across modalities.</small>
+        </div>
+        <div>
+          <strong>03 · Extraction</strong>
+          <span>Document OCR &amp; layout pipelines</span>
+          <small>Structured table, diagram, and text extraction from complex visual documents.</small>
+        </div>
+        <div>
+          <strong>04 · GraphRAG</strong>
+          <span>Vector + knowledge-graph agents</span>
+          <small>Combining dense vector retrieval with multi-hop Neo4j graph traversal.</small>
+        </div>
+      </div>
+
+      <section id="notebooks" className="mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 mb-6 border-b-2 border-[#132a35]">
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#a84528]">
+              INTERACTIVE NOTEBOOK ARCHIVE
+            </p>
+            <h2 className="text-3xl font-semibold mt-1">Explore the Eight Labs</h2>
           </div>
+          <p className="text-sm text-[#45585c]">Select any module tab to inspect full notebook outputs and insights.</p>
         </div>
-      </section>
-      
-      {/* Course Notebooks Section - Moved to top for immediate accessibility */}
-      <section className="space-y-4 mb-12 relative p-6 bg-black/5 dark:bg-white/5 rounded-xl border border-[#76b900]/20">
-        <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold flex items-center">
-            <Book className="mr-2 h-6 w-6 text-[#76b900]" /> Course Notebooks
-          </h2>
-          <Button asChild variant="outline" className="flex items-center border-[#76b900] text-[#76b900] hover:bg-[#76b900]/10">
-            <a href="#course-overview"><Rocket className="mr-2 h-4 w-4" /> Course Overview</a>
-          </Button>
-        </div>
-        
-        <Tabs defaultValue="foundations" className="w-full transition-all duration-300">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 bg-black/5 dark:bg-white/5 rounded-lg p-1 gap-1">
-            <TabsTrigger value="foundations" className="transition-all duration-200 data-[state=active]:bg-[#76b900] data-[state=active]:text-white data-[state=active]:shadow-md">Foundations</TabsTrigger>
-            <TabsTrigger value="intermediate" className="transition-all duration-200 data-[state=active]:bg-[#76b900] data-[state=active]:text-white data-[state=active]:shadow-md">Intermediate</TabsTrigger>
-            <TabsTrigger value="advanced" className="transition-all duration-200 data-[state=active]:bg-[#76b900] data-[state=active]:text-white data-[state=active]:shadow-md">Advanced</TabsTrigger>
-            <TabsTrigger value="applications" className="transition-all duration-200 data-[state=active]:bg-[#76b900] data-[state=active]:text-white data-[state=active]:shadow-md">Applications</TabsTrigger>
+
+        <Tabs defaultValue="foundations" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6">
+            <TabsTrigger value="foundations">01 · Foundations</TabsTrigger>
+            <TabsTrigger value="intermediate">02 · Intermediate</TabsTrigger>
+            <TabsTrigger value="advanced">03 · Projection &amp; OCR</TabsTrigger>
+            <TabsTrigger value="applications">04 · VSS &amp; GraphRAG</TabsTrigger>
           </TabsList>
-          
-          <TabsContent value="foundations" className="mt-6 space-y-6">
+
+          <TabsContent value="foundations" className="space-y-6">
             <NotebookSection
               title="1a. Early and Late Fusion"
-              description="Multimodal models are a simple concept with a surprisingly complex practice. This notebook compares different data types and demonstrates early-vs-late fusion techniques using a robotics use-case."
+              description="Compares single-modal RGB and 3D LiDAR baselines against early-fusion and late-fusion multimodal architectures on a spatial perception task."
               objectives={[
-                'Explore the properties of LiDAR data',
-                'Construct and compare single-modal RGB and LiDAR models',
-                'Build a late-fusion multimodal model',
-                'Build an early-fusion multimodal model',
+                "Inspect geometric and statistical properties of LiDAR point-cloud tensors",
+                "Train and benchmark single-modal RGB and LiDAR encoders",
+                "Implement late-fusion decision aggregation vs. early-fusion feature concatenation",
+                "Compare parameter efficiency, latency, and cross-modal accuracy",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/01a-early-and-late-fusion"
               insightsLink="/showcase/NvidiaMultimodalAI/notebook/01a-early-and-late-fusion/insights"
             />
-            
             <NotebookSection
               title="1b. Exploring Modalities"
-              description="Investigate individual sensor streams (RGB, depth and text) and learn how to encode and align them into a shared embedding space."
+              description="Investigates RGB, depth, and text representations and aligns modality-specific encoders into a shared representation space."
               objectives={[
-                'Visualise and pre-process RGB, depth and text data',
-                'Train modality-specific encoders',
-                'Align embeddings with a contrastive loss',
-                'Evaluate cross-modal retrieval performance',
+                "Pre-process heterogeneous RGB, depth, and natural-language streams",
+                "Build modality-specific projection heads",
+                "Align representations under a symmetric contrastive objective",
+                "Evaluate cross-modal nearest-neighbor retrieval",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/01b-exploring-modalities"
               insightsLink="/showcase/NvidiaMultimodalAI/notebook/01b-exploring-modalities/insights"
             />
           </TabsContent>
-          
-          <TabsContent value="intermediate" className="mt-6 space-y-6">
+
+          <TabsContent value="intermediate" className="space-y-6">
             <NotebookSection
               title="2a. Intermediate Fusion"
-              description="Learn more advanced multimodal fusion techniques that combine features at the intermediate level, allowing models to better capture cross-modal interactions."
+              description="Implements intermediate cross-attention and feature-interaction layers that fuse representations mid-network rather than only at input or output."
               objectives={[
-                'Implement intermediate fusion architectures',
-                'Compare performance with early and late fusion models',
-                'Visualize feature interactions across modalities',
-                'Optimize fusion points for specific tasks',
+                "Design intermediate cross-modal fusion blocks in PyTorch",
+                "Benchmark intermediate fusion against early and late baselines",
+                "Inspect cross-modal feature attribution and activation maps",
+                "Tune fusion depth for accuracy vs. compute trade-offs",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/02a-intermediate-fusion"
             />
-            
             <NotebookSection
               title="2b. Contrastive Pretraining"
-              description="Explore contrastive learning techniques to build robust multimodal representations that align information across different modalities."
+              description="Builds contrastive pretraining pipelines that align paired visual and textual representations for zero-shot transfer and retrieval."
               objectives={[
-                'Implement contrastive learning objectives',
-                'Create paired datasets for cross-modal training',
-                'Design effective data augmentation strategies',
-                'Evaluate model performance on zero-shot tasks',
+                "Formulate InfoNCE / temperature-scaled contrastive losses",
+                "Construct paired multimodal batches and negative sampling schedules",
+                "Apply modality-appropriate augmentations without breaking semantic alignment",
+                "Evaluate zero-shot classification and retrieval recall",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/02b-contrastive-pretraining"
             />
           </TabsContent>
-          
-          <TabsContent value="advanced" className="mt-6 space-y-6">
+
+          <TabsContent value="advanced" className="space-y-6">
             <NotebookSection
-              title="3a. Projection"
-              description="Learn about projection techniques that map multimodal data into shared embedding spaces for cross-modal understanding and retrieval."
+              title="3a. Cross-Modal Projection"
+              description="Bridges frozen vision encoders into large language model token spaces through lightweight learned projection adapters."
               objectives={[
-                'Implement different projection methods',
-                'Analyze embedding space alignment',
-                'Perform dimensionality reduction on multimodal data',
-                'Evaluate retrieval quality across modalities',
+                "Train linear and MLP projection bridges into LLM embedding spaces",
+                "Measure embedding geometry and cosine alignment across modalities",
+                "Visualize latent clusters via dimensionality reduction",
+                "Evaluate grounded captioning and visual question answering",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/03a-projection"
             />
-            
             <NotebookSection
-              title="3b. OCR Pipelines"
-              description="Build and optimize Optical Character Recognition (OCR) pipelines for extracting text from images, a critical component in multimodal applications."
+              title="3b. Document OCR Pipelines"
+              description="Constructs end-to-end Optical Character Recognition and layout-extraction pipelines feeding downstream multimodal retrieval agents."
               objectives={[
-                'Implement end-to-end OCR workflows',
-                'Pre-process images for improved text detection',
-                'Extract structured information from documents',
-                'Handle various document formats and layouts',
+                "Chain text-detection, bounding-box layout ordering, and recognition stages",
+                "Pre-process degraded scans and multi-column technical pages",
+                "Extract structured tables and figure captions for indexing",
+                "Handle heterogeneous enterprise PDF and image layouts",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/03b-ocr-pipelines"
             />
           </TabsContent>
-          
-          <TabsContent value="applications" className="mt-6 space-y-6">
+
+          <TabsContent value="applications" className="space-y-6">
             <NotebookSection
-              title="4a. Vector Search Systems"
-              description="Explore vector search systems for efficient retrieval and matching of multimodal embeddings at scale."
+              title="4a. Vector Search Systems (VSS)"
+              description="Indexes high-dimensional multimodal embeddings for low-latency approximate nearest-neighbor retrieval across images and documents."
               objectives={[
-                'Build vector indexes for fast similarity search',
-                'Implement approximate nearest neighbor algorithms',
-                'Optimize query performance for large datasets',
-                'Compare different vector database solutions',
+                "Build flat and approximate ANN vector indexes over multimodal embeddings",
+                "Tune recall-vs-latency trade-offs across index configurations",
+                "Execute cross-modal text-to-image and image-to-document queries",
+                "Integrate retrieval outputs into grounded agent tool calls",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/04a-vss"
             />
-            
             <NotebookSection
-              title="4b. VSS with Graph RAG"
-              description="Integrate Vector Search Systems with Graph-based Retrieval Augmented Generation for advanced multimodal reasoning and knowledge retrieval."
+              title="4b. Vector Search with Neo4j GraphRAG"
+              description="Combines dense multimodal vector search with Neo4j knowledge-graph traversal for multi-hop agentic reasoning over structured entities and visual documents."
               objectives={[
-                'Build knowledge graphs from multimodal data',
-                'Combine vector search with graph traversal algorithms',
-                'Implement multi-hop reasoning over multimodal content',
-                'Evaluate retrieval relevance and contextual awareness',
+                "Extract entity-relation graphs from multimodal technical corpora into Neo4j",
+                "Fuse dense vector similarity candidates with Cypher graph traversal",
+                "Orchestrate multi-hop grounded answers across linked documents and diagrams",
+                "Compare GraphRAG context precision against vector-only baselines",
               ]}
               viewLink="/showcase/NvidiaMultimodalAI/notebook/04b-vss-graphrag"
             />
           </TabsContent>
         </Tabs>
       </section>
-      
-      {/* Course Overview */}
-      <section id="course-overview" className="mb-10 p-6 bg-black/5 dark:bg-white/5 rounded-xl border border-[#76b900]/20">
-        <h2 className="text-3xl font-bold mb-6 flex items-center">
-          <Layers className="mr-2 h-6 w-6 text-[#76b900]" /> Course Overview
-        </h2>
-        <Card className="mb-6">
-          <CardContent className="pt-6">
-            <p className="text-lg leading-relaxed mb-4">
-              This comprehensive NVIDIA Deep Learning Institute course explores the cutting-edge intersection of multiple data modalities in AI systems. Through hands-on notebooks and practical exercises, I&apos;ve gained expertise in building systems that can process, understand, and generate across text, images, audio, and other data types.
-            </p>
-            <p className="text-lg leading-relaxed">
-              The course progresses from foundational fusion techniques to advanced vector search systems with graph-based retrieval augmented generation, providing both theoretical understanding and practical implementation skills for building sophisticated multimodal AI agents.            
-            </p>
-          </CardContent>
-        </Card>
-        
-        <div className="relative pl-6 border-l-2 border-[#76b900] mb-6">
-          <h3 className="text-xl font-semibold mb-2">Course Progression</h3>
-          <ol className="space-y-3 list-decimal list-inside">
-            <li><span className="font-medium">Fundamentals of Multimodal Fusion</span> - Early and late fusion techniques</li>
-            <li><span className="font-medium">Modality Exploration</span> - Understanding different data types</li>
-            <li><span className="font-medium">Advanced Integration</span> - Intermediate fusion and contrastive learning</li>
-            <li><span className="font-medium">Specialized Techniques</span> - Projection methods and OCR pipelines</li>
-            <li><span className="font-medium">Production Systems</span> - Vector search and Graph RAG implementation</li>
-          </ol>
-        </div>
-      </section>
-      
-      {/* Course Info Section */}
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center">
-              <Book className="mr-2 h-5 w-5 text-[#76b900]" /> Course Structure
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">8 comprehensive notebooks spanning theory and practical implementation</p>
-            <Progress value={100} className="h-2 mt-4 bg-gray-200 [&>div]:bg-[#76b900]" />
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center">
-              <Code className="mr-2 h-5 w-5 text-[#76b900]" /> Technologies
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">PyTorch, TensorRT, NVIDIA NeMo, Triton Inference Server</p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center">
-              <Brain className="mr-2 h-5 w-5 text-[#76b900]" /> Key Skills
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">Multimodal fusion, LLM integration, vector search, Graph RAG</p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center">
-              <GraduationCap className="mr-2 h-5 w-5 text-[#76b900]" /> Certification
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground">NVIDIA Deep Learning Institute certified - June 2025</p>
-          </CardContent>
-        </Card>
-      </section>
-      
-      {/* Skills Section */}
-      <section className="p-6 bg-black/5 dark:bg-white/5 rounded-xl border border-[#76b900]/20 mb-10">
-        <h2 className="text-3xl font-bold mb-6 flex items-center">
-          <Trophy className="mr-2 h-6 w-6 text-[#76b900]" /> Skills Acquired
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-          <Card className="border-l-4 border-l-[#76b900]">
-            <CardHeader>
-              <CardTitle className="text-lg">Multimodal Fusion Techniques</CardTitle>
-              <CardDescription>Early, Late, and Intermediate approaches</CardDescription>
-            </CardHeader>
-          </Card>
-          <Card className="border-l-4 border-l-[#76b900]">
-            <CardHeader>
-              <CardTitle className="text-lg">Contrastive Learning</CardTitle>
-              <CardDescription>Cross-modal representation alignment</CardDescription>
-            </CardHeader>
-          </Card>
-          <Card className="border-l-4 border-l-[#76b900]">
-            <CardHeader>
-              <CardTitle className="text-lg">Vector Search Systems</CardTitle>
-              <CardDescription>Fast similarity search for multimodal data</CardDescription>
-            </CardHeader>
-          </Card>
-          <Card className="border-l-4 border-l-[#76b900]">
-            <CardHeader>
-              <CardTitle className="text-lg">Graph RAG Integration</CardTitle>
-              <CardDescription>Knowledge graphs with retrieval augmentation</CardDescription>
-            </CardHeader>
-          </Card>
-          <Card className="border-l-4 border-l-[#76b900]">
-            <CardHeader>
-              <CardTitle className="text-lg">OCR Pipelines</CardTitle>
-              <CardDescription>Text extraction from visual data</CardDescription>
-            </CardHeader>
-          </Card>
-          <Card className="border-l-4 border-l-[#76b900]">
-            <CardHeader>
-              <CardTitle className="text-lg">Projection Methods</CardTitle>
-              <CardDescription>Dimensionality reduction for multimodal data</CardDescription>
-            </CardHeader>
-          </Card>
-        </div>
-      </section>
-      
 
-      
-
-      
-      {/* Certificate Section */}
-      <section className="relative rounded-xl overflow-hidden bg-gradient-to-br from-green-800 to-green-950 text-white p-8 shadow-lg">
-        <div className="flex flex-col md:flex-row gap-8 items-center">
-          <div className="md:w-2/3 space-y-4">
-            <h2 className="text-3xl font-bold">NVIDIA DLI Certification</h2>
-            <p className="text-lg">Successfully completed NVIDIA&apos;s Deep Learning Institute certification in &quot;Building AI Agents with Multimodal Models&quot; with hands-on expertise in multimodal fusion, vector search systems, and graph-based RAG.</p>
-            <Button size="lg" className="bg-white text-[#1a1a1a] hover:bg-white/90 border border-white transition-all duration-300 hover:shadow-lg hover:translate-y-[-2px]" asChild>
-              <a href="https://learn.nvidia.com/certificates?id=kpMpsOlPTBKph9g3PLBXpw#" target="_blank" rel="noopener noreferrer">
-                View Certificate
-              </a>
-            </Button>
-          </div>
-          <div className="md:w-1/3 flex justify-center">
-            <div className="w-48 h-48 rounded-full bg-white/20 flex items-center justify-center p-2">
-              <GraduationCap className="w-24 h-24 text-white" />
-            </div>
-          </div>
+      <section aria-labelledby="skills-heading" className="mb-10">
+        <div className="pb-3 mb-6 border-b-2 border-[#132a35]">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#a84528]">TECHNICAL TAKEAWAYS</p>
+          <h2 id="skills-heading" className="text-2xl md:text-3xl font-semibold mt-1">
+            Capabilities Applied in Agentic Workflows
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              icon: Layers,
+              title: "Multimodal Sensor & Document Fusion",
+              desc: "Selecting early, intermediate, or late fusion based on modality coupling and latency budgets.",
+            },
+            {
+              icon: Brain,
+              title: "Contrastive Representation Alignment",
+              desc: "Mapping heterogeneous visual and textual artefacts into shared retrieval spaces.",
+            },
+            {
+              icon: Code,
+              title: "Layout-Aware OCR Ingestion",
+              desc: "Turning charts, tables, and scanned pages into structured chunks for agent consumption.",
+            },
+            {
+              icon: BookOpen,
+              title: "Vision-to-LLM Projection",
+              desc: "Connecting domain encoders to language models via lightweight adapter layers.",
+            },
+            {
+              icon: Layers,
+              title: "High-Recall Vector Indexing",
+              desc: "Tuning ANN vector stores for fast multimodal candidate generation.",
+            },
+            {
+              icon: GraduationCap,
+              title: "Hybrid Neo4j GraphRAG",
+              desc: "Pairing semantic vector retrieval with explicit entity-graph traversal for multi-hop queries.",
+            },
+          ].map((item) => (
+            <Card key={item.title} className="border-2 border-[#132a35] bg-[#fff4d8]">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <item.icon className="h-4 w-4 text-[#236b66]" aria-hidden="true" />
+                  {item.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-[#45585c] text-sm leading-relaxed">{item.desc}</CardDescription>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
     </div>
