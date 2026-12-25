@@ -439,7 +439,7 @@ export function ProfilePage() {
                 <p className="retro-instrument-label">PUBLIC WORK</p>
                 <div>
                   <h2 id="projects-title">What I can show<br /><em>in the open.</em></h2>
-                  <p>My production work in Amazon Operations stays private. These public implementations show how I evaluate agents, ground retrieval, build data lakehouses, and train models.</p>
+                  <p>Selected builds and technical walkthroughs showing how I evaluate agents, ground retrieval, engineer data lakehouses, and train models.</p>
                 </div>
               </header>
 
@@ -580,7 +580,6 @@ export function ProfilePage() {
                   <CapabilityAnimation kind={activeStep.id} />
                 </motion.div>
               </div>
-              <p className="retro-public-note">In Amazon Operations, I build internal agentic and decision-support platforms. Business context, scale, metrics, and implementation details remain private.</p>
             </div>
           </section>
 
