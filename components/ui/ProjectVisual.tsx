@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
 export type ProjectVisualKind =
+  | "agent-eval"
   | "deftunes"
   | "graphflow"
   | "code-arena"
@@ -15,6 +16,30 @@ type ProjectVisualProps = {
 }
 
 const diagram = {
+  "agent-eval": (
+    <>
+      <rect className="retro-art-soft" x="16" y="24" width="76" height="102" rx="4" />
+      <path className="retro-art-line" d="M28 44h52M28 66h38M28 88h46M28 108h32" />
+      <circle className="retro-art-fill" cx="24" cy="44" r="3.5" />
+      <circle className="retro-art-fill" cx="24" cy="66" r="3.5" />
+      <circle className="retro-art-soft" cx="24" cy="88" r="3.5" />
+      <path className="retro-art-line retro-art-motion-flow" d="M98 58h34m-8-7 8 7-8 7" />
+      <g className="retro-art-motion-nodes">
+        <circle className="retro-art-soft" cx="164" cy="75" r="33" />
+        <path className="retro-art-line retro-art-motion-route" d="M145 64a22 22 0 1 1-2 22" />
+        <path className="retro-art-line" d="m137 83 6 4 5-6" />
+        <circle className="retro-art-fill retro-art-motion-pulse" cx="164" cy="75" r="10" />
+      </g>
+      <path className="retro-art-line retro-art-motion-flow" d="M202 75h28m-8-7 8 7-8 7" />
+      <rect className="retro-art-soft" x="236" y="24" width="68" height="102" rx="4" />
+      <rect className="retro-art-fill" x="247" y="38" width="16" height="14" rx="2" />
+      <path className="retro-art-line" d="M270 45h22" />
+      <rect className="retro-art-fill" x="247" y="62" width="16" height="14" rx="2" />
+      <path className="retro-art-line" d="M270 69h22" />
+      <rect className="retro-art-soft" x="247" y="86" width="16" height="14" rx="2" />
+      <path className="retro-art-line" d="m250 93 4 4 7-8M270 93h22M247 112h45" />
+    </>
+  ),
   deftunes: (
     <>
       <path className="retro-art-line retro-art-motion-wave" d="M18 38h18l8-18 13 37 12-29 13 17h31" />

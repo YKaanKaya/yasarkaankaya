@@ -51,9 +51,9 @@ const practiceSteps: PracticeStep[] = [
     id: "platform",
     number: "01",
     action: "Build",
-    prompt: "Can the analysis survive outside the notebook?",
-    response: "I start with reusable data foundations, evaluation paths, and an interface that fits the decision.",
-    methods: "Platforms · data contracts · evaluation",
+    prompt: "Can the system reason and hold up outside the notebook?",
+    response: "I start with reusable data contracts, closed-loop agentic evaluation paths, and an interface that fits the decision.",
+    methods: "Agentic loops · data contracts · evaluation",
     tone: "coral",
   },
   {
@@ -98,14 +98,14 @@ type ProjectMeta = {
 
 const projectMeta: Record<string, ProjectMeta> = {
   "Evaluating and Improving Agentic Applications": {
-    category: "Educational case study · DeepLearning.AI",
+    category: "Agent evaluation · technical case study",
     summary: "Follow the code from request to regression test: five cumulative modules with Python implementations, data contracts and annotated lab recordings.",
     primaryHref: "/showcase/agentic-evaluation/",
     primaryLabel: "Explore the technical walkthrough",
     secondaryHref: "https://github.com/YKaanKaya/deeplearning-ai-agentic-evaluation",
     secondaryLabel: "Learning repository",
     kind: "learning",
-    visual: "ml-labs",
+    visual: "agent-eval",
   },
   "AI Code Arena Quest": {
     category: "Learning product",
@@ -186,15 +186,15 @@ const projectMeta: Record<string, ProjectMeta> = {
 }
 
 const projectOrder = [
-  "AI Code Arena Quest",
-  "DeFtunes Data Pipeline",
-  "GraphFlow ETL Suite",
-  "LectureNotes RAG System",
-  "Stock Performance & ESG Scores",
   "Evaluating and Improving Agentic Applications",
-  "PyTorch for Deep Learning",
-  "Machine Learning Specialization",
+  "LectureNotes RAG System",
+  "DeFtunes Data Pipeline",
+  "AI Code Arena Quest",
   "NVIDIA Multimodal AI Agents",
+  "PyTorch for Deep Learning",
+  "Stock Performance & ESG Scores",
+  "Machine Learning Specialization",
+  "GraphFlow ETL Suite",
 ]
 
 const featuredProjectTitles = new Set(projectOrder.slice(0, 4))
@@ -207,8 +207,8 @@ const featuredProjects = orderedProjects.filter((project) => featuredProjectTitl
 const archiveProjects = orderedProjects.filter((project) => !featuredProjectTitles.has(project.title))
 
 const skillGroups = [
+  { label: "Applied AI & ML", items: skills.ai },
   { label: "Data platforms", items: skills.dataEngineering },
-  { label: "Machine learning", items: skills.ai },
   { label: "Decision interfaces", items: skills.bi },
 ]
 
@@ -325,13 +325,13 @@ export function ProfilePage() {
                 <p className="retro-catalog">KAAN KAYA · DATA SCIENTIST · LUXEMBOURG</p>
                 <h1 id="hero-title">From financial controls<br /><em>to decision systems.</em></h1>
                 <p className="retro-hero-lede">
-                  I spent a decade moving upstream—from reconciling the number, to building the data platform behind it, to modelling what informs the decision. Today I work across prediction, explainability, and causal inference.
+                  I spent a decade moving upstream—from reconciling the number, to building the data platform behind it, to modelling what informs the decision. Today I work across agentic workflows, prediction, explainability, and causal inference.
                 </p>
                 <div className="retro-hero-actions">
                   <a href="#projects" className="retro-button retro-button-primary">See selected work <ArrowRight aria-hidden="true" /></a>
                   <a href="#experience" className="retro-text-link">See work history <ArrowRight aria-hidden="true" /></a>
                 </div>
-                <p className="retro-focus-line"><span>Current focus</span> Platforms · LightGBM · SHAP · DML / DoWhy</p>
+                <p className="retro-focus-line"><span>Current focus</span> Agentic Workflows · Evaluation Loops · LightGBM · SHAP · DML / DoWhy</p>
               </div>
 
               <div className="retro-receiver-wrap">
@@ -348,7 +348,7 @@ export function ProfilePage() {
                   </div>
                   <div className="retro-console">
                     <div className="retro-knob"><span /><small>RIGOUR</small></div>
-                    <div className="retro-station"><p>ROUTE</p><div>{["P&L", "DATA", "ML", "CAUSAL"].map((step) => <span key={step}>{step}</span>)}</div></div>
+                    <div className="retro-station"><p>ROUTE</p><div>{["P&L", "DATA", "ML", "AGENTS"].map((step) => <span key={step}>{step}</span>)}</div></div>
                     <div className="retro-knob"><span /><small>USE</small></div>
                   </div>
                   <div className="retro-receiver-footer"><span>FINANCE TRAINED</span><span>SYSTEMS BUILDER</span><span>DECISION FOCUSED</span></div>
@@ -383,7 +383,7 @@ export function ProfilePage() {
                         <ProjectVisual kind={meta.visual} />
                       </div>
                       <div className="retro-featured-copy">
-                        <p className="retro-project-kind">ORIGINAL BUILD · {meta.category}</p>
+                        <p className="retro-project-kind">{meta.kind === "learning" ? "CASE STUDY" : "ORIGINAL BUILD"} · {meta.category}</p>
                         <h3>{project.title}</h3>
                         <p>{meta.summary}</p>
                         <p className="retro-project-stack">{project.tags.slice(0, 3).join(" · ")}</p>

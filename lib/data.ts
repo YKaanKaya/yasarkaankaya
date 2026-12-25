@@ -20,7 +20,7 @@ export const personalInfo = {
   tagline: "From financial controls to decision systems.",
   bio: [
     "I spent a decade moving upstream—from reconciling financial numbers, to building the data platforms behind them, to modelling what informs a decision.",
-    "Today I work across prediction, explainability, and causal inference, with an emphasis on systems that can be understood, challenged, and used.",
+    "Today I work across agentic workflows, prediction, explainability, and causal inference, with an emphasis on systems that can be evaluated, challenged, and trusted.",
     "My path through e-commerce, banking, asset management, fintech, and data science shapes how I approach the last mile between a model and a real decision."
   ],
   languages: [
@@ -39,13 +39,13 @@ export const experience = [
     company: 'Amazon',
     period: 'Jan 2025 - Present',
     location: 'Luxembourg',
-    description: 'Building data products and analytical tools for operational decision support.',
+    description: 'Building autonomous analytical workflows, explainable models, and internal decision-support systems.',
     highlights: [
-      'Building reusable analytics foundations that support modelling, evaluation, and decision workflows',
+      'Designing closed-loop agentic workflows with multimodal signals and iterative self-evaluation',
       'Developing explainable machine-learning workflows that turn complex signals into clear, actionable insights',
       'Applying causal-inference methods and robust validation to strengthen analytical decision support'
     ],
-    tags: ['Data Science', 'Machine Learning', 'Explainable AI', 'Causal Inference', 'Platform Engineering']
+    tags: ['Agentic Systems', 'Explainable AI', 'Causal Inference', 'Machine Learning', 'Decision Platforms']
   },
   {
     title: 'Senior Data Analyst (Head of Data)',
@@ -89,7 +89,7 @@ export const experience = [
   {
     title: 'Technical Business Analyst (Associate Director)',
     company: 'Standard Chartered Bank',
-    period: 'May 2020 - Jul 2021',
+    period: 'Nov 2019 - Jul 2021',
     location: 'Warsaw',
     description: 'Led strategic redesign of market risk reporting systems for a global bank.',
     highlights: [
@@ -216,12 +216,12 @@ export const skills = {
     { name: 'Spark', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Apache_Spark_logo.svg', proficiency: 80 }
   ],
   ai: [
-    { name: 'GenAI', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg', proficiency: 90 },
-    { name: 'TensorFlow', logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg', proficiency: 85 },
+    { name: 'Agentic Systems', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg', proficiency: 92 },
+    { name: 'Agent Evaluation', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', proficiency: 90 },
+    { name: 'LightGBM & SHAP', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg', proficiency: 92 },
+    { name: 'Causal ML', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', proficiency: 88 },
     { name: 'PyTorch', logo: 'https://pytorch.org/assets/images/pytorch-logo.png', proficiency: 85 },
-    { name: 'scikit-learn', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg', proficiency: 90 },
-    { name: 'NLP', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', proficiency: 85 },
-    { name: 'Pandas', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg', proficiency: 95 }
+    { name: 'Multimodal & RAG', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', proficiency: 88 }
   ],
   bi: [
     { name: 'Power BI', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg', proficiency: 95 },

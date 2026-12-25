@@ -19,7 +19,7 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://yasarkaankaya.com"),
   title: "Kaan Kaya — Data Scientist",
-  description: "Data scientist building decision platforms across machine learning, explainability, causal inference, and analytics engineering.",
+  description: "Data scientist building decision systems across agentic workflows, explainable machine learning, causal inference, and analytics engineering.",
 };
 
 export default function RootLayout({
