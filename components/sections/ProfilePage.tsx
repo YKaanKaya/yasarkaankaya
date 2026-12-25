@@ -36,6 +36,29 @@ const navItems = [
   { label: "Learning", href: "#archive" },
 ]
 
+type StationId = "P&L" | "DATA" | "ML" | "AGENTS"
+
+const stationReadouts: Record<StationId, { era: string; signal: string }> = {
+  "P&L": {
+    era: "2015—2021 · FINANCIAL CONTROLS",
+    signal: "P&L reconciliation, market-risk reporting & audit rigor",
+  },
+  DATA: {
+    era: "2021—2024 · DATA PLATFORMS",
+    signal: "Cloud ETL/ELT, governed data models & automated pipelines",
+  },
+  ML: {
+    era: "2024—PRESENT · APPLIED & CAUSAL ML",
+    signal: "LightGBM, SHAP attributions & causal inference (DML / DoWhy)",
+  },
+  AGENTS: {
+    era: "CURRENT · AMAZON OPERATIONS",
+    signal: "Strands Agents & self-healing loops on AWS AgentCore",
+  },
+}
+
+const stationOrder: StationId[] = ["P&L", "DATA", "ML", "AGENTS"]
+
 type PracticeStep = {
   id: CapabilityKind
   number: string
@@ -48,44 +71,54 @@ type PracticeStep = {
 
 const practiceSteps: PracticeStep[] = [
   {
-    id: "platform",
+    id: "self-healing",
     number: "01",
-    action: "Build",
-    prompt: "Can the system reason and hold up outside the notebook?",
-    response: "I start with reusable data contracts, closed-loop agentic evaluation paths, and an interface that fits the decision.",
-    methods: "Agentic loops · data contracts · evaluation",
+    action: "Self-Heal",
+    prompt: "What happens when an autonomous agent hits noisy data or a failed tool path?",
+    response: "I build closed-loop agents with Strands Agents on AWS AgentCore that inspect execution traces, recover from tool or schema failures, critique intermediate reasoning, and iterate until checks pass.",
+    methods: "Strands Agents · AWS AgentCore · self-healing loops",
+    tone: "orange",
+  },
+  {
+    id: "platform",
+    number: "02",
+    action: "Engineer",
+    prompt: "Can the system hold up outside a notebook or demo?",
+    response: "I start with reusable data contracts, layered evaluation gates, and an architecture that scales across parallel operational workflows.",
+    methods: "PySpark · AWS pipelines · Phoenix & judge evals",
     tone: "coral",
   },
   {
     id: "predictive",
-    number: "02",
+    number: "03",
     action: "Predict",
     prompt: "What is likely, and how stable is the signal?",
-    response: "I favour strong tabular baselines, careful validation, and performance measured in operational context.",
-    methods: "LightGBM · validation · frontier methods",
+    response: "I pair agentic workflows with calibrated tabular and deep-learning models validated across operational regimes.",
+    methods: "LightGBM · PyTorch · out-of-sample validation",
     tone: "mustard",
   },
   {
     id: "shap",
-    number: "03",
+    number: "04",
     action: "Explain",
-    prompt: "What is moving the result?",
-    response: "I inspect behaviour, attribution, uncertainty, and limits before a prediction reaches a decision.",
-    methods: "SHAP · Shapley values · diagnostics",
+    prompt: "What is moving the model or agent output?",
+    response: "A fluent response is not proof. I inspect SHAP attributions, linked execution traces, uncertainty, and limits before an output reaches a decision.",
+    methods: "SHAP · trace diagnostics · outcome verification",
     tone: "teal",
   },
   {
     id: "causal",
-    number: "04",
+    number: "05",
     action: "Estimate",
     prompt: "What might change if we intervene?",
-    response: "I make the causal question and assumptions explicit, then stress-test what the evidence can support.",
+    response: "I make the causal question and assumptions explicit, then stress-test competing operational mechanisms against what the evidence supports.",
     methods: "DML · DoWhy · robustness checks",
     tone: "orange",
   },
 ]
 
 type ProjectMeta = {
+  eyebrow: string
   category: string
   summary: string
   primaryHref: string
@@ -94,78 +127,94 @@ type ProjectMeta = {
   secondaryLabel?: string
   kind: "original" | "learning"
   visual: ProjectVisualKind
+  tone: "orange" | "teal" | "coral" | "mustard"
 }
 
 const projectMeta: Record<string, ProjectMeta> = {
   "Evaluating and Improving Agentic Applications": {
+    eyebrow: "CASE STUDY · AGENT EVALUATION PIPELINE",
     category: "Agent evaluation · technical case study",
-    summary: "Follow the code from request to regression test: five cumulative modules with Python implementations, data contracts and annotated lab recordings.",
+    summary: "Follow the Python code from agent execution to regression gate: five cumulative modules covering trace spans, benchmarks, LLM-judge validation, tool outcomes, and paired comparisons.",
     primaryHref: "/showcase/agentic-evaluation/",
-    primaryLabel: "Explore the technical walkthrough",
+    primaryLabel: "Explore technical walkthrough",
     secondaryHref: "https://github.com/YKaanKaya/deeplearning-ai-agentic-evaluation",
-    secondaryLabel: "Learning repository",
+    secondaryLabel: "View Python repo",
     kind: "learning",
     visual: "agent-eval",
-  },
-  "AI Code Arena Quest": {
-    category: "Learning product",
-    summary: "The machine-learning practice environment I wished I had: code-first challenges, real datasets, and immediate feedback.",
-    primaryHref: "/showcase/AICodeArena",
-    primaryLabel: "Read case study",
-    secondaryHref: "https://practai-8qr1e.netlify.app/",
-    secondaryLabel: "Try the product",
-    kind: "original",
-    visual: "code-arena",
-  },
-  "DeFtunes Data Pipeline": {
-    category: "Data platform",
-    summary: "One dataset, end to end—from ingestion and orchestration to modelling and a decision-ready dashboard.",
-    primaryHref: "/showcase/deftunes",
-    primaryLabel: "Read case study",
-    secondaryHref: "https://github.com/YKaanKaya/deftunes-data-pipeline",
-    secondaryLabel: "View source",
-    kind: "original",
-    visual: "deftunes",
-  },
-  "GraphFlow ETL Suite": {
-    category: "Data product",
-    summary: "A TypeScript workbench for turning tables into graph schemas and repeatable Neo4j loads.",
-    primaryHref: "https://github.com/YKaanKaya/graphify",
-    primaryLabel: "View source",
-    kind: "original",
-    visual: "graphflow",
+    tone: "orange",
   },
   "LectureNotes RAG System": {
+    eyebrow: "ORIGINAL BUILD · RETRIEVAL & LOCAL INFERENCE",
     category: "Applied AI",
-    summary: "A local-first retrieval system for grounded questions over my academic notes, using FAISS and private inference.",
+    summary: "A local-first retrieval system for grounded Q&A over technical documents, combining multi-format chunking, Sentence Transformers, FAISS vector search, and private LLM inference.",
     primaryHref: "/showcase/LectureNotesRAG",
     primaryLabel: "Read case study",
     secondaryHref: "https://github.com/YKaanKaya/LectureNotes-RAG-System",
     secondaryLabel: "View source",
     kind: "original",
     visual: "rag",
+    tone: "teal",
   },
-  "Stock Performance & ESG Scores": {
-    category: "Finance experiment",
-    summary: "An early bridge between my finance background and Python, exploring company performance beside public ESG indicators.",
-    primaryHref: "https://gsinfo.streamlit.app/",
-    primaryLabel: "Open dashboard",
-    secondaryHref: "https://github.com/YKaanKaya/globalstockinfo",
+  "DeFtunes Data Pipeline": {
+    eyebrow: "ORIGINAL BUILD · AWS LAKEHOUSE PLATFORM",
+    category: "Data platform",
+    summary: "End-to-end medallion architecture on AWS—from Airflow orchestration and Glue/PySpark transformations to dbt dimensional models, quality gates, and Terraform.",
+    primaryHref: "/showcase/deftunes",
+    primaryLabel: "Read case study",
+    secondaryHref: "https://github.com/YKaanKaya/deftunes-data-pipeline",
     secondaryLabel: "View source",
     kind: "original",
-    visual: "stock-esg",
+    visual: "deftunes",
+    tone: "coral",
+  },
+  "AI Code Arena Quest": {
+    eyebrow: "ORIGINAL BUILD · INTERACTIVE ML PRODUCT",
+    category: "Learning product",
+    summary: "The machine-learning and AI practice environment I wished I had: code-first challenges, real datasets, and immediate feedback.",
+    primaryHref: "/showcase/AICodeArena",
+    primaryLabel: "Read case study",
+    secondaryHref: "https://practai-8qr1e.netlify.app/",
+    secondaryLabel: "Try the product",
+    kind: "original",
+    visual: "code-arena",
+    tone: "mustard",
+  },
+  "NVIDIA Multimodal AI Agents": {
+    eyebrow: "MULTIMODAL AGENTS · COURSEWORK SHOWCASE",
+    category: "Course work · clearly credited",
+    summary: "Eight attributed notebooks on multimodal vision-language fusion, OCR extraction, vector search, and Neo4j GraphRAG.",
+    primaryHref: "/showcase/NvidiaMultimodalAI/",
+    primaryLabel: "Browse notebooks",
+    kind: "learning",
+    visual: "multimodal",
+    tone: "teal",
   },
   "PyTorch for Deep Learning": {
+    eyebrow: "DEEP LEARNING · 44 NOTEBOOKS & ONNX",
     category: "Course work · clearly credited",
-    summary: "Forty-four notebooks covering fundamentals, architectures, tuning, interpretation, and ONNX deployment.",
+    summary: "Forty-four notebooks covering custom training loops, ResNet/Siamese/Diffusion architectures, Optuna tuning, and ONNX deployment.",
     primaryHref: "/showcase/PyTorchDeepLearning",
     primaryLabel: "Browse notebooks",
     secondaryHref: "https://github.com/YKaanKaya/deeplearning-ai-pytorch",
     secondaryLabel: "View source",
     kind: "learning",
     visual: "pytorch",
+    tone: "orange",
+  },
+  "Stock Performance & ESG Scores": {
+    eyebrow: "ORIGINAL EXPERIMENT · FINANCIAL ANALYTICS",
+    category: "Finance experiment",
+    summary: "Modular Python and Streamlit dashboard exploring equity performance and financial statements beside sentiment and public ESG indicators.",
+    primaryHref: "https://gsinfo.streamlit.app/",
+    primaryLabel: "Open dashboard",
+    secondaryHref: "https://github.com/YKaanKaya/globalstockinfo",
+    secondaryLabel: "View source",
+    kind: "original",
+    visual: "stock-esg",
+    tone: "coral",
   },
   "Machine Learning Specialization": {
+    eyebrow: "ML FOUNDATIONS · COURSEWORK SHOWCASE",
     category: "Course work · clearly credited",
     summary: "Implementations spanning regression, neural networks, clustering, recommenders, and reinforcement learning.",
     primaryHref: "/showcase/MachineLearning",
@@ -174,14 +223,17 @@ const projectMeta: Record<string, ProjectMeta> = {
     secondaryLabel: "View source",
     kind: "learning",
     visual: "ml-labs",
+    tone: "mustard",
   },
-  "NVIDIA Multimodal AI Agents": {
-    category: "Course work · clearly credited",
-    summary: "Eight attributed notebooks on multimodal fusion, OCR, vector search, and Graph RAG.",
-    primaryHref: "/showcase/NvidiaMultimodalAI/",
-    primaryLabel: "Browse notebooks",
-    kind: "learning",
-    visual: "multimodal",
+  "GraphFlow ETL Suite": {
+    eyebrow: "UI PROTOTYPE · SCHEMA MAPPING",
+    category: "Data product",
+    summary: "A TypeScript and Next.js workbench prototype exploring interactive schema mapping for tabular-to-Neo4j graph workflows.",
+    primaryHref: "https://github.com/YKaanKaya/graphify",
+    primaryLabel: "View source",
+    kind: "original",
+    visual: "graphflow",
+    tone: "teal",
   },
 }
 
@@ -207,15 +259,16 @@ const featuredProjects = orderedProjects.filter((project) => featuredProjectTitl
 const archiveProjects = orderedProjects.filter((project) => !featuredProjectTitles.has(project.title))
 
 const skillGroups = [
-  { label: "Applied AI & ML", items: skills.ai },
-  { label: "Data platforms", items: skills.dataEngineering },
+  { label: "Agentic AI & evaluation", items: skills.agentic },
+  { label: "Applied ML & causal science", items: skills.ai },
+  { label: "Data & cloud platforms", items: skills.dataEngineering },
   { label: "Decision interfaces", items: skills.bi },
 ]
 
 const recentCredentialNames = new Set([
   "Evaluating and Improving Agentic Applications",
-  "PyTorch for Deep Learning Professional Certificate",
   "Building AI Agents with Multimodal Models",
+  "PyTorch for Deep Learning Professional Certificate",
   "Data Engineering and AWS",
 ])
 
@@ -232,9 +285,11 @@ function ExternalAwareLink({ href, children, className }: { href: string; childr
 
 export function ProfilePage() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activePractice, setActivePractice] = useState<CapabilityKind>("platform")
+  const [activeStation, setActiveStation] = useState<StationId>("AGENTS")
+  const [activePractice, setActivePractice] = useState<CapabilityKind>("self-healing")
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const activeStep = practiceSteps.find((step) => step.id === activePractice) ?? practiceSteps[0]
+  const currentSignal = stationReadouts[activeStation]
 
   const navigateFromMenu = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault()
@@ -277,7 +332,7 @@ export function ProfilePage() {
           <div className="retro-container retro-nav">
             <a href="#top" className="retro-brand" aria-label="Kaan Kaya, back to top">
               <span className="retro-brand-disc">KK</span>
-              <span><strong>Kaan Kaya</strong><small>DATA SCIENTIST</small></span>
+              <span><strong>Kaan Kaya</strong><small>DATA SCIENTIST · APPLIED AI</small></span>
             </a>
             <nav className="retro-desktop-nav" aria-label="Main navigation">
               {navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
@@ -322,43 +377,59 @@ export function ProfilePage() {
             <div className="retro-sunburst" aria-hidden="true" />
             <div className="retro-container retro-hero-grid">
               <div className="retro-hero-copy">
-                <p className="retro-catalog">KAAN KAYA · DATA SCIENTIST · LUXEMBOURG</p>
-                <h1 id="hero-title">From financial controls<br /><em>to decision systems.</em></h1>
+                <p className="retro-catalog">KAAN KAYA · DATA SCIENTIST · APPLIED AI &amp; AGENTIC SYSTEMS · LUXEMBOURG</p>
+                <h1 id="hero-title">From financial controls<br /><em>to self-healing agents.</em></h1>
                 <p className="retro-hero-lede">
-                  I spent a decade moving upstream—from reconciling the number, to building the data platform behind it, to modelling what informs the decision. Today I work across agentic workflows, prediction, explainability, and causal inference.
+                  I spent a decade moving upstream—from reconciling the number, to building the data platform behind it, to engineering explainable models and autonomous agents. Today in Amazon Operations, I architect self-healing, multimodal agentic workflows with Strands Agents on AWS AgentCore alongside causal and predictive ML.
                 </p>
                 <div className="retro-hero-actions">
                   <a href="#projects" className="retro-button retro-button-primary">See selected work <ArrowRight aria-hidden="true" /></a>
-                  <a href="#experience" className="retro-text-link">See work history <ArrowRight aria-hidden="true" /></a>
+                  <a href="#practice" className="retro-text-link">How the loop works <ArrowRight aria-hidden="true" /></a>
                 </div>
-                <p className="retro-focus-line"><span>Current focus</span> Agentic Workflows · Evaluation Loops · LightGBM · SHAP · DML / DoWhy</p>
+                <p className="retro-focus-line"><span>Current focus</span> Strands Agents · AWS AgentCore · Self-Healing Loops · LightGBM / SHAP · DML / DoWhy</p>
               </div>
 
               <div className="retro-receiver-wrap">
                 <div className="retro-receiver-shadow" aria-hidden="true" />
-                <div className="retro-receiver" aria-hidden="true">
+                <div className="retro-receiver" role="region" aria-label="Interactive career signal tuner">
                   <div className="retro-receiver-topline">
-                    <div><span>CAREER</span><strong>SIGNAL</strong></div>
+                    <div><span>APPLIED</span><strong>SIGNAL</strong></div>
                     <p>KAAN KAYA<br />LUXEMBOURG</p>
                   </div>
                   <div className="retro-receiver-screen">
-                    <div className="retro-screen-labels"><span>FINANCE → DATA SCIENCE</span><span>SINCE 2015</span></div>
+                    <div className="retro-screen-labels"><span>{currentSignal.era}</span><span>SINCE 2015</span></div>
                     <RetroSignal />
+                    <p className="retro-screen-readout" aria-live="polite">{currentSignal.signal}</p>
                     <div className="retro-screen-scale" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
                   </div>
                   <div className="retro-console">
-                    <div className="retro-knob"><span /><small>RIGOUR</small></div>
-                    <div className="retro-station"><p>ROUTE</p><div>{["P&L", "DATA", "ML", "AGENTS"].map((step) => <span key={step}>{step}</span>)}</div></div>
-                    <div className="retro-knob"><span /><small>USE</small></div>
+                    <div className="retro-knob" aria-hidden="true"><span /><small>RIGOUR</small></div>
+                    <div className="retro-station">
+                      <p>TUNE ROUTE</p>
+                      <div role="group" aria-label="Select career chapter">
+                        {stationOrder.map((step) => (
+                          <button
+                            key={step}
+                            type="button"
+                            className={`retro-station-btn${activeStation === step ? " is-active" : ""}`}
+                            aria-pressed={activeStation === step}
+                            onClick={() => setActiveStation(step)}
+                          >
+                            {step}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="retro-knob" aria-hidden="true"><span /><small>LOOP</small></div>
                   </div>
-                  <div className="retro-receiver-footer"><span>FINANCE TRAINED</span><span>SYSTEMS BUILDER</span><span>DECISION FOCUSED</span></div>
+                  <div className="retro-receiver-footer"><span>FINANCE TRAINED</span><span>AGENTIC BUILDER</span><span>DECISION FOCUSED</span></div>
                 </div>
               </div>
             </div>
             <div className="retro-container retro-biography-strip" aria-label="Profile summary">
-              <span>Since 2015 across finance and data</span><i aria-hidden="true" />
-              <span>{orderedProjects.length} public projects</span><i aria-hidden="true" />
-              <span>2 master&apos;s degrees</span>
+              <span>Since 2015 across finance, ML &amp; AI</span><i aria-hidden="true" />
+              <span>{orderedProjects.length} public projects &amp; case studies</span><i aria-hidden="true" />
+              <span>MSc Finance + MSc CS (in progress)</span>
             </div>
           </section>
 
@@ -368,7 +439,7 @@ export function ProfilePage() {
                 <p className="retro-instrument-label">PUBLIC WORK</p>
                 <div>
                   <h2 id="projects-title">What I can show<br /><em>in the open.</em></h2>
-                  <p>My day-to-day work is private. These projects show how I think about systems, models, and useful products.</p>
+                  <p>My production work in Amazon Operations stays private. These public implementations show how I evaluate agents, ground retrieval, build data lakehouses, and train models.</p>
                 </div>
               </header>
 
@@ -377,16 +448,16 @@ export function ProfilePage() {
                   const meta = projectMeta[project.title]
                   if (!meta) return null
                   return (
-                    <article key={project.title} className="retro-featured-project retro-project-card" data-tone="coral">
+                    <article key={project.title} className="retro-featured-project retro-project-card" data-tone={meta.tone}>
                       <div className="retro-featured-cover">
                         <span className="retro-work-index">0{index + 1}</span>
                         <ProjectVisual kind={meta.visual} />
                       </div>
                       <div className="retro-featured-copy">
-                        <p className="retro-project-kind">{meta.kind === "learning" ? "CASE STUDY" : "ORIGINAL BUILD"} · {meta.category}</p>
+                        <p className="retro-project-kind">{meta.eyebrow}</p>
                         <h3>{project.title}</h3>
                         <p>{meta.summary}</p>
-                        <p className="retro-project-stack">{project.tags.slice(0, 3).join(" · ")}</p>
+                        <p className="retro-project-stack">{project.tags.slice(0, 4).join(" · ")}</p>
                         <div className="retro-project-actions">
                           <ExternalAwareLink href={meta.primaryHref} className="retro-project-link">{meta.primaryLabel} <ArrowUpRight aria-hidden="true" /></ExternalAwareLink>
                           {meta.secondaryHref && (
@@ -409,7 +480,7 @@ export function ProfilePage() {
                   if (!meta) return null
                   return (
                     <article key={project.title} className="retro-work-row" data-kind={meta.kind}>
-                      <p>{meta.kind === "learning" ? "COURSE WORK · CLEARLY CREDITED" : "ORIGINAL EXPERIMENT"}</p>
+                      <p>{meta.eyebrow}</p>
                       <div><h4>{project.title}</h4><span>{meta.summary}</span></div>
                       <ExternalAwareLink href={meta.primaryHref}>{meta.primaryLabel}<ArrowUpRight aria-hidden="true" /></ExternalAwareLink>
                     </article>
@@ -425,14 +496,14 @@ export function ProfilePage() {
                 <p className="retro-instrument-label">WORK HISTORY · 2015—PRESENT</p>
                 <div>
                   <h2 id="experience-title">Data scientist from the start.<br /><em>Broader because of the route.</em></h2>
-                  <p>I began in e-commerce data science, then worked through P&amp;L, market risk, regulatory reporting, platforms, and data products. Each step added context I now bring to modelling and causal work.</p>
+                  <p>I began in e-commerce data science, worked through P&amp;L, market risk, regulatory reporting, and data platforms, and now build self-healing agentic and ML systems in Amazon Operations.</p>
                 </div>
               </header>
 
               <div className="retro-career-timeline" aria-label="Full work history">
                 <div className="retro-career-timeline-head">
                   <h3>Full work history</h3>
-                  <p>Eight roles · finance, platforms, and data science</p>
+                  <p>Eight roles · finance, platforms, ML &amp; agentic AI</p>
                 </div>
                 <ol>
                   {experience.map((job, index) => (
@@ -444,13 +515,18 @@ export function ProfilePage() {
                           <div>
                             <p>{job.company}</p>
                             <h3>{job.title}</h3>
-                            {index === 0 && <em>CURRENT ROLE</em>}
+                            {index === 0 && <em>CURRENT ROLE · AMAZON OPERATIONS</em>}
                             {index === experience.length - 1 && <em>FIRST DATA SCIENCE ROLE</em>}
                           </div>
                           <span><MapPin aria-hidden="true" /> {job.location}</span>
                         </header>
                         <p>{job.description}</p>
-                        <small>{job.tags.slice(0, 3).join(" · ")}</small>
+                        {index === 0 && job.highlights.length > 0 && (
+                          <div className="retro-career-highlights">
+                            {job.highlights.map((item) => <p key={item}>{item}</p>)}
+                          </div>
+                        )}
+                        <small>{job.tags.slice(0, 5).join(" · ")}</small>
                       </article>
                     </li>
                   ))}
@@ -464,8 +540,8 @@ export function ProfilePage() {
               <header className="retro-editorial-heading">
                 <p className="retro-instrument-label">HOW I WORK</p>
                 <div>
-                  <h2 id="practice-title">Start with the decision.<br /><em>Work backwards.</em></h2>
-                  <p>The model is only useful if the data holds up, the reasoning can be inspected, and the result fits the way people work.</p>
+                  <h2 id="practice-title">Close the loop.<br /><em>Verify every layer.</em></h2>
+                  <p>An autonomous agent or model is only useful if the data contracts hold, failed paths self-recover cleanly, and every claim can be inspected.</p>
                 </div>
               </header>
 
@@ -504,17 +580,17 @@ export function ProfilePage() {
                   <CapabilityAnimation kind={activeStep.id} />
                 </motion.div>
               </div>
-              <p className="retro-public-note">At Amazon, I build internal decision-support data products. Business context, scale, and implementation details remain private.</p>
+              <p className="retro-public-note">In Amazon Operations, I build internal agentic and decision-support platforms. Business context, scale, metrics, and implementation details remain private.</p>
             </div>
           </section>
 
           <section id="archive" className="retro-band retro-archive retro-edited-section" aria-labelledby="archive-title">
             <div className="retro-container">
               <header className="retro-editorial-heading">
-                <p className="retro-instrument-label">EDUCATION & LEARNING</p>
+                <p className="retro-instrument-label">EDUCATION &amp; LEARNING</p>
                 <div>
-                  <h2 id="archive-title">Two disciplines.<br /><em>One practice.</em></h2>
-                  <p>Finance taught me to respect the number. Computer science is helping me build the systems around it.</p>
+                  <h2 id="archive-title">Two disciplines.<br /><em>One applied practice.</em></h2>
+                  <p>Finance taught me to respect the number. Computer science and applied ML help me engineer the autonomous systems around it.</p>
                 </div>
               </header>
 
@@ -573,7 +649,7 @@ export function ProfilePage() {
             <div className="retro-container retro-contact-inner">
               <div><p className="retro-instrument-label">CONTACT</p><h2 id="contact-title">Let&apos;s compare notes.</h2></div>
               <div className="retro-contact-panel">
-                <p>If you are working on a messy decision problem—or simply want to compare approaches to explainable ML, causal inference, or data platforms—send me a note.</p>
+                <p>If you are working on self-healing agentic architectures, evaluation loops, explainable ML, or causal decision systems, send me a note.</p>
                 <div>
                   <a href={`mailto:${personalInfo.email}`}>Email Kaan <ArrowUpRight aria-hidden="true" /></a>
                   <a href={personalInfo.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight aria-hidden="true" /></a>
@@ -585,7 +661,7 @@ export function ProfilePage() {
 
         <footer className="retro-footer">
           <div className="retro-container">
-            <div className="retro-brand"><span className="retro-brand-disc">KK</span><span><strong>Kaan Kaya</strong><small>DATA SCIENTIST</small></span></div>
+            <div className="retro-brand"><span className="retro-brand-disc">KK</span><span><strong>Kaan Kaya</strong><small>DATA SCIENTIST · APPLIED AI</small></span></div>
             <p>© {new Date().getFullYear()} · Luxembourg · Built with care</p>
             <div><a href={personalInfo.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github aria-hidden="true" /></a><a href={personalInfo.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin aria-hidden="true" /></a><a href={`mailto:${personalInfo.email}`} aria-label="Email"><Mail aria-hidden="true" /></a></div>
           </div>

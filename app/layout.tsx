@@ -18,8 +18,31 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yasarkaankaya.com"),
-  title: "Kaan Kaya — Data Scientist",
-  description: "Data scientist building decision systems across agentic workflows, explainable machine learning, causal inference, and analytics engineering.",
+  title: "Kaan Kaya — Data Scientist · Agentic AI & Decision Systems",
+  description:
+    "Data Scientist in Amazon Operations building self-healing agentic systems with Strands Agents and AWS AgentCore, explainable machine learning, and causal decision platforms.",
+  keywords: [
+    "Kaan Kaya",
+    "Yasar Kaan Kaya",
+    "Data Scientist",
+    "Applied Scientist",
+    "Agentic AI",
+    "Strands Agents",
+    "AWS AgentCore",
+    "Self-Healing Agents",
+    "Multimodal AI",
+    "Causal Inference",
+    "Explainable ML",
+    "Luxembourg",
+  ],
+  openGraph: {
+    title: "Kaan Kaya — Data Scientist · Agentic AI & Decision Systems",
+    description:
+      "Self-healing agentic systems (Strands Agents & AWS AgentCore), explainable ML, and causal decision platforms.",
+    url: "https://yasarkaankaya.com",
+    siteName: "Kaan Kaya",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
